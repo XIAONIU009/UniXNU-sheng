@@ -1,0 +1,8 @@
+name: runner-test
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: macos-26
+    steps:
+      - run: echo "macos runner available"
