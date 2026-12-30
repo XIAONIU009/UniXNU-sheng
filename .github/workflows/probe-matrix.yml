@@ -1,0 +1,22 @@
+name: probe-matrix
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-latest, macos-15, macos-26, macos-15-intel, macos-latest]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 16
+    steps:
+      - name: hello
+        run: |
+          echo "runner=${{ matrix.runner }} os=$(uname -a)"
+          echo "${{ matrix.runner }}" > ok.txt
+      - name: xcode
+        if: startsWith(matrix.runner, 'macos')
+        run: |
+          ls -d /Applications/Xcode*.app 2>/dev/null || true
+          xcodebuild -version 2>/dev/null || true
+          sw_vers || true
